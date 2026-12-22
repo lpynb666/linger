@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "startAtMs": 1800000000000,
+  "initialPolicy": {
+    "schemaVersion": 1,
+    "rules": [
+      {
+        "id": "spoken-reminder-now",
+        "match": {
+          "sourceKind": "microphone",
+          "modality": "audio",
+          "attributeEquals": {
+            "intent": "reminder",
+            "attentionRequired": true
+          }
+        },
+        "action": {
+          "kind": "notify_now",
+          "via": "template"
+        }
+      }
+    ],
+    "defaultAction": {
+      "kind": "record"
+    }
+  },
+  "steps": [
+    {
+      "atMs": 7610,
+      "input": {
+        "kind": "event",
+        "event": {
+          "schemaVersion": 1,
+          "source": {
+            "kind": "microphone",
+            "instanceId": "laptop-microphone"
+          },
+          "eventId": "recording-reminder-001",
+          "kind": "spoken_reminder_request",
+          "occurredAtMs": 1170,
+          "attributes": {
+            "intent": "reminder",
+            "attentionRequired": true,
+            "transcriptStartMs": 1170,
+            "transcriptEndMs": 7610
+          },
+          "payload": {
+            "modality": "audio",
+            "evidence": {
+              "uri": "data/\u5f55\u97f3 (2).m4a",
+              "mediaType": "audio/mp4"
+            },
+            "transcript": "\u7ed9\u6211\u505a\u4e00\u4e2a\u63d0\u9192\u8bd5\u4e0b\uff0c\u63d0\u9192\u6211\u660e\u5929\u65e9\u4e0a10\u70b9\u949f\u5f00\u4f1a"
+          }
+        }
+      }
+    }
+  ],
+  "expectedAlerts": [
+    {
+      "event": {
+        "source": {
+          "kind": "microphone",
+          "instanceId": "laptop-microphone"
+        },
+        "eventId": "recording-reminder-001"
+      },
+      "alertType": "spoken_reminder",
+      "earliestOffsetMs": 7610,
+      "deadlineOffsetMs": 7710
+    }
+  ],
+  "drainMs": 100
+}

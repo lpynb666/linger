@@ -1,0 +1,19 @@
+{
+  "name": "@lpy/event-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "demo": "node example.ts",
+    "demo:recording": "node recording.ts",
+    "recognize:recording": "node recording-intent.ts",
+    "benchmark:ollama": "node benchmark.ts",
+    "test": "node --test"
+  }
+}
